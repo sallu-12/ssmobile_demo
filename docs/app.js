@@ -119,6 +119,7 @@
 
   const ADMIN_MENU = [
     { id: "home", ico: "🏠", label: "Admin Dashboard" },
+    { id: "all", ico: "📋", label: "All-in-One View" },
     { id: "qr", ico: "📱", label: "QR Scan Leads" },
     { id: "coupons", ico: "🎁", label: "Saved Gift Coupons" },
     { id: "refs", ico: "🤝", label: "Referral Tracker" },
@@ -347,12 +348,31 @@
 
   function openAdmin(id, skipScroll) {
     currentSection = id;
+    const isAll = id === "all";
     document.getElementById("adminHome")?.classList.toggle("hidden", id !== "home");
-    document.querySelectorAll("[data-a-panel]").forEach(p => p.classList.toggle("hidden", p.dataset.aPanel !== id));
+    document.querySelectorAll("[data-a-panel]").forEach(p => {
+      p.classList.toggle("hidden", !isAll && p.dataset.aPanel !== id);
+      const backBtn = p.querySelector(".back-btn");
+      if (backBtn) backBtn.classList.toggle("hidden", isAll && p.dataset.aPanel !== "qr");
+    });
     renderAll();
     saveNav();
     renderDrawerItems();
     if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function injectAdminAllButton() {
+    const adminHome = document.getElementById("adminHome");
+    if (!adminHome || document.getElementById("adminAllBtn")) return;
+    const head = adminHome.querySelector(".section-label");
+    if (!head) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "adminAllBtn";
+    btn.className = "btn btn-primary btn-sm";
+    btn.innerHTML = "📋 View All 6 Sections";
+    btn.addEventListener("click", () => openAdmin("all"));
+    head.appendChild(btn);
   }
 
   // =================================================================
@@ -519,6 +539,7 @@
       } catch (e) {}
     }
     setupAppMenu();
+    injectAdminAllButton();
     setupTop5Button();
     setupHowItWorks();
     bindForms();
@@ -780,6 +801,9 @@
       return;
     }
 
+    const devCard = screen.closest(".device-card");
+    if (devCard) devCard.style.animation = "none";
+
     screen.style.padding = "0";
     screen.innerHTML = `
       <div style="position:relative;width:100%;height:196px;border-radius:22px;overflow:hidden;">
@@ -790,53 +814,115 @@
             <div style="font-size:11.5px;opacity:0.9;">Show at SS Mobile Shop (7 days)</div>
           </div>
         </div>
-        <canvas id="heroScratchCanvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;"></canvas>
+        <canvas id="heroScratchCanvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;transition:opacity 0.45s ease;"></canvas>
       </div>`;
 
     const c = document.getElementById("heroScratchCanvas");
     if (!c) return;
-    const ctx = c.getContext("2d");
-    const w = (c.width = c.offsetWidth || 320);
-    const h = (c.height = 196);
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, "#fbbf24"); g.addColorStop(0.5, "#fef3c7"); g.addColorStop(1, "#f59e0b");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#451a03"; ctx.font = "800 15px Plus Jakarta Sans, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("🏆 " + mw.Name + " — Winner!", w / 2, h / 2 - 10);
-    ctx.font = "700 13px Plus Jakarta Sans, sans-serif";
-    ctx.fillText("✨ Scratch Karke Mega Gift Dekho ✨", w / 2, h / 2 + 16);
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = c.getBoundingClientRect();
+    const cssW = Math.max(240, rect.width || screen.offsetWidth || 320);
+    const cssH = 196;
+    c.width = Math.round(cssW * dpr);
+    c.height = Math.round(cssH * dpr);
+    ctx.scale(dpr, dpr);
 
-    let down = false, strokes = 0, done = false;
-    const scratch = e => {
-      if (!down || done) return;
-      const r = c.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      ctx.globalCompositeOperation = "destination-out";
+    // Rich brushed metallic gold foil
+    const g = ctx.createLinearGradient(0, 0, cssW, cssH);
+    g.addColorStop(0, "#d97706");
+    g.addColorStop(0.32, "#fde68a");
+    g.addColorStop(0.65, "#f59e0b");
+    g.addColorStop(1, "#b45309");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    // Subtle sparkle dots for premium scratch foil look
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    for (let i = 0; i < 36; i++) {
       ctx.beginPath();
-      ctx.arc(((cx - r.left) / r.width) * w, ((cy - r.top) / r.height) * h, 28, 0, Math.PI * 2);
+      ctx.arc((i * 73) % cssW, (i * 41) % cssH, (i % 3) + 1, 0, Math.PI * 2);
       ctx.fill();
-      if (++strokes > 20 && !done) {
+    }
+
+    ctx.fillStyle = "#451a03";
+    ctx.font = "800 15px Plus Jakarta Sans, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("🏆 " + mw.Name + " — Winner!", cssW / 2, cssH / 2 - 10);
+    ctx.font = "700 13px Plus Jakarta Sans, sans-serif";
+    ctx.fillText("✨ Swipe to Scratch & Reveal ✨", cssW / 2, cssH / 2 + 16);
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 48;
+
+    let drawing = false;
+    let lastPt = null;
+    let moves = 0;
+    let done = false;
+
+    const getPt = e => {
+      const r = c.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+
+    const checkCleared = () => {
+      if (done) return;
+      const pixels = ctx.getImageData(0, 0, c.width, c.height).data;
+      let cleared = 0, total = 0;
+      for (let i = 3; i < pixels.length; i += 64) {
+        total++;
+        if (pixels[i] === 0) cleared++;
+      }
+      if (total > 0 && cleared / total >= 0.42) {
         done = true;
+        c.style.opacity = "0";
+        c.style.pointerEvents = "none";
         mw.scratched = true;
         mw.winnerCode = "WIN-" + Math.random().toString(36).substring(2, 6).toUpperCase();
         state.coupons.unshift({
           Code: mw.winnerCode, Name: mw.Name, Phone: cleanPhone(mw.Phone),
-          Prize: "MEGA: " + mw.winnerPrize, ExpiresAt: isoDate(addDays(new Date(), 7)), Status: "Winner Gift"
+          Prize: mw.winnerPrize, ExpiresAt: isoDate(addDays(new Date(), 7)), Status: "Winner Gift"
         });
         saveState();
         fireConfetti();
-        toast("🎉 Mega Gift Unlocked: " + mw.winnerPrize + " (" + mw.winnerCode + ")");
-        setTimeout(() => renderHeroWinnerScratch(), 1400);
+        toast("🎉 Unlocked: " + mw.winnerPrize + " (" + mw.winnerCode + ")");
+        setTimeout(() => {
+          if (devCard) devCard.style.animation = "";
+          renderHeroWinnerScratch();
+        }, 1200);
       }
     };
-    c.onmousedown = () => down = true;
-    c.onmouseup = () => down = false;
-    c.onmousemove = scratch;
-    c.ontouchstart = e => { down = true; scratch(e); };
-    c.ontouchend = () => down = false;
-    c.ontouchmove = scratch;
+
+    c.addEventListener("pointerdown", e => {
+      if (done) return;
+      drawing = true;
+      lastPt = getPt(e);
+      c.setPointerCapture?.(e.pointerId);
+      ctx.beginPath();
+      ctx.arc(lastPt.x, lastPt.y, 24, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    c.addEventListener("pointermove", e => {
+      if (!drawing || done) return;
+      const pt = getPt(e);
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      lastPt = pt;
+      if (++moves % 10 === 0) checkCleared();
+    });
+    const endDraw = () => {
+      if (!drawing) return;
+      drawing = false;
+      lastPt = null;
+      checkCleared();
+    };
+    c.addEventListener("pointerup", endDraw);
+    c.addEventListener("pointercancel", endDraw);
+    c.addEventListener("pointerleave", endDraw);
   }
 
   function getAllGrouped() {
