@@ -216,10 +216,15 @@
         <span class="di-ico">${it.ico}</span>
         <span>${it.label}</span>
       </button>`).join("") + `
+      <button type="button" class="drawer-item" id="drawerWebQrBtn">
+        <span class="di-ico">🌐</span>
+        <span>Scan Website QR</span>
+      </button>
       <a href="${esc(state.config.INSTAGRAM_URL)}" target="_blank" rel="noopener" class="drawer-item" style="text-decoration:none;border-top:1px solid var(--border);margin-top:6px;padding-top:14px;">
         <span class="di-ico">📸</span>
         <span>Follow @${esc(state.config.INSTAGRAM_HANDLE)} ↗</span>
       </a>`;
+    document.getElementById("drawerWebQrBtn")?.addEventListener("click", openWebsiteQrModal);
 
     list.querySelectorAll("[data-drawer-go]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1070,11 +1075,38 @@
   // =================================================================
 
   function setupQR() {
-    const base = window.location.href.split("?")[0];
-    const qrTarget = base.startsWith("http") ? base + "?qr=1" : state.config.INSTAGRAM_URL;
-    const src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrTarget)}`;
-    document.querySelectorAll(".js-qr").forEach(img => img.src = src);
-    setTxt("qrUrlText", qrTarget);
+    // Main Counter QR scans directly to SS Mobile's Instagram page!
+    const instaSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(state.config.INSTAGRAM_URL)}`;
+    document.querySelectorAll(".js-qr").forEach(img => img.src = instaSrc);
+  }
+
+  function openWebsiteQrModal() {
+    closeDrawer();
+    const liveUrl = window.location.href.startsWith("http")
+      ? window.location.href.split("?")[0]
+      : "https://sallu-12.github.io/ssmobile_demo/";
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(liveUrl)}`;
+    let bd = document.getElementById("webQrBackdrop");
+    if (!bd) {
+      bd = document.createElement("div");
+      bd.id = "webQrBackdrop";
+      bd.className = "top5-backdrop";
+      bd.innerHTML = `
+        <div class="top5-modal" style="max-width:360px;text-align:center;">
+          <div class="top5-head">
+            <h3>🌐 Website Scan QR</h3>
+            <button type="button" class="drawer-close" id="webQrClose" aria-label="Close">✕</button>
+          </div>
+          <div class="qr-frame" style="margin:8px auto;"><img id="webQrImg" alt="Website QR"></div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:10px;">Scan karke mobile pe website kholo</div>
+        </div>`;
+      document.body.appendChild(bd);
+      bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+      bd.querySelector("#webQrClose")?.addEventListener("click", () => bd.classList.remove("open"));
+    }
+    const img = document.getElementById("webQrImg");
+    if (img) img.src = qrSrc;
+    bd.classList.add("open");
   }
 
   // =================================================================
