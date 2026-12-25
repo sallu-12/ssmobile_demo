@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS Mobile Shop — 2. Aurora Light Glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <style>
+    :root {
+      --bg: #f1f4fb; --bg-2: #ffffff;
+      --card: rgba(255,255,255,0.86); --card-2: rgba(255,255,255,0.96);
+      --border: rgba(99,102,241,0.18); --text: #0f172a; --muted: #475569;
+      --accent: #6366f1; --accent-2: #ec4899; --accent-3: #0ea5e9;
+      --nav-bg: rgba(255,255,255,0.88); --input-bg: #eef2ff;
+      --shadow: 0 22px 52px rgba(79,70,229,0.14);
+      --shadow-sm: 0 10px 26px rgba(79,70,229,0.08);
+    }
+    .blob { opacity: 0.28; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="mesh-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+  <header class="topbar">
+    <div class="brand" onclick="window.SS.openCust('home')">
+      <div class="brand-logo">SS</div>
+      <div class="brand-info"><strong>SS <span class="brand-mid">Mobile</span> Shop</strong><span>Official Rewards</span></div>
+    </div>
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode-btn="customer">👤 Customer</button>
+      <button class="mode-btn" data-mode-btn="admin">🏪 Admin</button>
+    </div>
+  </header>
+
+  <main id="customerApp" class="wrap">
+    <div id="custHome">
+      <section class="hero">
+        <div>
+          <span class="hero-kicker">SS Mobile Shop • Official Rewards</span>
+          <h1>More Than Phones.<br><span class="grad">Rewards Built For You.</span></h1>
+          <p class="sub">Instant scratch gifts, VIP birthday vouchers, referral bonuses, and monthly giveaways — crafted for every SS Mobile Shop customer.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="window.SS.openCust('scratch')">🎁 Scratch & Spin Gift</button>
+            <button class="btn btn-ghost" onclick="window.SS.openCust('qr')">📱 Scan QR & Join</button>
+            <a class="btn btn-wa" href="https://wa.me/919876543210?text=Namaste%20SS%20Mobile%20Shop!" target="_blank">WhatsApp</a>
+          </div>
+          <div class="avatar-row">
+            <div class="avatars"><span>R</span><span>S</span><span>A</span><span>V</span></div>
+            <span>200+ Happy Buyers • ⭐ 4.8 Local Trust • @ssmobile_official</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="device-card">
+            <div class="mini-chip mc-1">🎉 Win Free Glass</div>
+            <div class="device-screen">
+              <span style="font-size:11px;font-weight:900;letter-spacing:1px;">SS VIP PASS</span>
+              <div><div style="font-size:28px;font-weight:900;line-height:1.1;">₹500 OFF</div><div style="font-size:13px;opacity:0.95;margin-top:4px;">Birthday • Referral • Reel Tag Bonus</div></div>
+              <div style="font-size:12px;font-weight:800;opacity:0.9;">Valid at SS Mobile Shop ✓</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+              <div><div style="font-size:11px;color:var(--muted);">Monthly Prize</div><div style="font-size:20px;font-weight:900;">Earbuds / Watch</div></div>
+              <span class="badge b-hot">🏆 Admin Draw</span>
+            </div>
+            <div class="mini-chip mc-2">✅ Auto Lucky Entry</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-label"><div><h2>6 Easy Features — Click Karo & Use Karo</h2><p>Har card pe click karte hi sirf uska clean page khulega.</p></div></div>
+      <div class="feature-grid">
+        <button class="f-card" onclick="window.SS.openCust('scratch')"><div class="f-banner fb-1"><span class="f-num">FEATURE 1</span><span style="font-weight:900;font-size:14px;">7-Day Coupon</span><span class="big-emoji">🎡</span></div><div class="f-body"><h3>3D Spin-to-Win Wheel</h3><p>Wheel ghumao — up to ₹50 Cash Off, Cover/Glass discount &amp; free gifts!</p><span class="f-cta">Spin &amp; Win →</span></div></button>
+        <button class="f-card" onclick="window.SS.openCust('qr')"><div class="f-banner fb-2"><span class="f-num">FEATURE 2</span><span style="font-weight:900;font-size:14px;">Auto Admin Save</span><span class="big-emoji">📱</span></div><div class="f-body"><h3>Counter QR — Insta ID + Number</h3><p>QR scan karke Name, Mobile & @InstaID dalo — seedha Admin Panel mein save!</p><span class="f-cta">Open QR Form →</span></div></button>
+        <button class="f-card" onclick="window.SS.openCust('refer')"><div class="f-banner fb-3"><span class="f-num">FEATURE 3</span><span style="font-weight:900;font-size:14px;">₹300 Bonus</span><span class="big-emoji">🤝</span></div><div class="f-body"><h3>Refer-a-Friend Chain</h3><p>Apna unique code dost ko bhejo — dono ko free glass ya ₹300 discount.</p><span class="f-cta">Get My Code →</span></div></button>
+        <button class="f-card" onclick="window.SS.openCust('bday')"><div class="f-banner fb-4"><span class="f-num">FEATURE 4</span><span style="font-weight:900;font-size:14px;">Special Gift</span><span class="big-emoji">🎂</span></div><div class="f-body"><h3>Birthday &amp; Festival Rewards</h3><p>Apna birthday save karo — special festival &amp; birthday gift sidha WhatsApp pe!</p><span class="f-cta">Claim Gift →</span></div></button>
+        <button class="f-card" onclick="window.SS.openCust('video')"><div class="f-banner fb-5"><span class="f-num">FEATURE 5</span><span style="font-weight:900;font-size:14px;">Reel Tag Bonus</span><span class="big-emoji">📸</span></div><div class="f-body"><h3>Happy Buyer Video & Insta Hub</h3><p>Exact @InstaID + photo upload karo, ready caption copy & repost bonus pao.</p><span class="f-cta">Submit @InstaID →</span></div></button>
+        <button class="f-card" onclick="window.SS.openCust('lucky')"><div class="f-banner fb-6"><span class="f-num">FEATURE 6</span><span style="font-weight:900;font-size:14px;">1 Winner/Mo</span><span class="big-emoji">🏆</span></div><div class="f-body"><h3>Monthly "Tag &amp; Win" Lucky Draw</h3><p>Har mahine sirf <b>#1 Top Scorer</b> jeetega (1 winner / month)!</p><span class="f-cta">See Leaderboard →</span></div></button>
+      </div>
+    </div>
+
+    <section data-c-panel="scratch" class="panel hidden">
+      <div class="panel-head"><button class="back-btn" onclick="window.SS.openCust('home')">← Back</button><h2>🎡 3D Spin-to-Win Wheel</h2></div>
+      <div class="card wheel-wrap" style="max-width:520px;margin:0 auto;">
+        <h3>Spin &amp; Win Instant Gift</h3>
+        <div class="wheel-stage"><div class="wheel-pin">🔻</div><canvas id="wheelCanvas"></canvas></div>
+        <button class="btn btn-primary" onclick="window.SS.spinWheel()">Spin Now 🎯</button>
+        <div id="wheelMsg" style="font-size:14px;text-align:center;color:var(--accent);min-height:22px;"></div>
+        <form id="couponForm" class="fgrid" style="width:100%;margin-top:6px;">
+          <div class="field"><label>Naam *</label><input id="cpName" required placeholder="Your name"></div>
+          <div class="field"><label>WhatsApp *</label><input id="cpPhone" required placeholder="10-digit"></div>
+          <button class="btn btn-primary" style="grid-column:1/-1;">🎁 Save 7-Day Spin Coupon</button>
+        </form>
+        <div id="couponOut" style="width:100%;margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <section data-c-panel="qr" class="panel hidden">
+      <div class="panel-head"><button class="back-btn" onclick="window.SS.openCust('home')">← Back</button><h2>📱 Scan QR Standee</h2></div>
+      <div style="display:flex;justify-content:center;">
+        <div class="qr-standee">
+          <span class="badge b-hot">SCAN &amp; WIN</span>
+          <div class="qr-standee-brand">SS Mobile Shop</div>
+          <div class="qr-frame"><img class="js-qr" alt="Counter QR"></div>
+          <div class="qr-standee-foot">✨ +1 Free Lucky Draw Entry</div>
+          <p style="font-size:12.5px;color:var(--muted);">Apne phone se scan karein aur offer unlock karein.</p>
+          <div style="font-size:10.5px;color:var(--muted);word-break:break-all;opacity:0.75;" id="qrUrlText"></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-c-panel="refer" class="panel hidden">
+      <div class="panel-head"><button class="back-btn" onclick="window.SS.openCust('home')">← Back</button><h2>🤝 Refer-a-Friend Chain</h2></div>
+      <div class="g2" style="margin-bottom:20px;">
+        <div class="card">
+          <h3>1. Apna Referral Code Banao</h3>
+          <form id="myRefForm" style="margin-top:12px;">
+            <div class="field"><label>Aapka Naam *</label><input id="mrName" required placeholder="e.g. Rahul"></div>
+            <div class="field"><label>WhatsApp Number *</label><input id="mrPhone" required placeholder="10-digit"></div>
+            <button class="btn btn-primary" style="width:100%;">Generate My Code</button>
+          </form>
+          <div id="myRefOut" style="margin-top:14px;"></div>
+        </div>
+        <div class="card">
+          <h3>2. Dost Ka Code Claim Karo</h3>
+          <form id="claimRefForm" style="margin-top:12px;">
+            <div class="field"><label>Referral Code *</label><input id="crCode" required placeholder="e.g. RAHU111"></div>
+            <div class="field"><label>Dost Ka Naam *</label><input id="crFriendName" required placeholder="Friend name"></div>
+            <div class="field"><label>Dost Ka Number *</label><input id="crFriendPhone" required placeholder="10-digit"></div>
+            <button class="btn btn-primary" style="width:100%;">Claim ₹300 / Free Glass</button>
+          </form>
+          <div id="claimRefOut" style="margin-top:14px;"></div>
+        </div>
+      </div>
+      <div class="card table-wrap"><table><thead><tr><th>Referrer</th><th>Code</th><th>Friend</th><th>Status</th></tr></thead><tbody id="tbReferralsCust"></tbody></table></div>
+    </section>
+
+    <section data-c-panel="bday" class="panel hidden">
+      <div class="panel-head"><button class="back-btn" onclick="window.SS.openCust('home')">← Back</button><h2>🎂 Birthday &amp; Festival Rewards</h2></div>
+      <div class="g2">
+        <div class="card">
+          <h3>Save Your Birthday</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Har birthday aur festival pe dukaan pe dikha ke apna <b>Special Gift</b> claim karo!</p>
+          <form id="bdayForm">
+            <div class="field"><label>Naam *</label><input id="bdName" required placeholder="Full name"></div>
+            <div class="field"><label>WhatsApp *</label><input id="bdPhone" required placeholder="10-digit"></div>
+            <div class="field"><label>Date of Birth *</label><input id="bdDob" type="date" required></div>
+            <div class="field"><label>@Instagram ID</label><input id="bdInsta" placeholder="@username"></div>
+            <button class="btn btn-primary" style="width:100%;">🎂 Save &amp; Get Gift Code</button>
+          </form>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+          <div id="bdayOut"><div class="voucher"><div style="font-size:12px;font-weight:800;">FESTIVAL &amp; BIRTHDAY SPECIAL</div><div class="big">Special Gift</div><p style="font-size:13px;color:var(--muted);margin-top:6px;">Form bharo aur apna personal gift code turant pao!</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-c-panel="video" class="panel hidden">
+      <div class="panel-head"><button class="back-btn" onclick="window.SS.openCust('home')">← Back</button><h2>📸 Happy Buyer Video & Insta Tag Hub</h2></div>
+      <div class="card">
+        <form id="videoForm">
+          <div class="fgrid">
+            <div class="field"><label>Customer Name *</label><input id="vhName" required placeholder="e.g. Rahul"></div>
+            <div class="field"><label>WhatsApp Number *</label><input id="vhPhone" required placeholder="10-digit"></div>
+            <div class="field"><label>Phone Model *</label><input id="vhModel" required placeholder="e.g. Samsung S24"></div>
+            <div class="field"><label>Exact @Instagram ID *</label><input id="vhInsta" required placeholder="@username"></div>
+            <div class="field"><label>Reel Post Permission</label><select id="vhPerm"><option value="Yes">Yes, Post & Tag Me</option><option value="No">No, Only Save Contact</option></select></div>
+            <div class="field"><label>Photo Upload (Google Drive)</label><input id="vhPhoto" type="file" accept="image/*"></div>
+          </div>
+          <img id="vhPreview" class="photo-preview hidden" alt="Preview">
+          <button class="btn btn-primary" style="width:100%;margin-top:10px;">📸 Submit @InstaID, Photo & Get Ready Caption</button>
+        </form>
+        <div id="videoOut" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <section data-c-panel="lucky" class="panel hidden">
+      <div class="panel-head"><button class="back-btn" onclick="window.SS.openCust('home')">← Back</button><h2>🏆 Monthly "Tag &amp; Win" Leaderboard</h2><span class="badge b-info">Admin Selects Winner</span></div>
+      <div id="winnerCust"></div>
+      <div class="card table-wrap"><table><thead><tr><th>Rank</th><th>Name</th><th>@InstaID</th><th>Reason</th><th>Pts</th><th>Status</th></tr></thead><tbody id="tbLucky"></tbody></table></div>
+    </section>
+  </main>
+
+  <main id="adminApp" class="wrap hidden">
+    <div id="adminHome">
+      <div class="section-label" style="margin-top:26px;"><div><span class="hero-kicker">🏪 Shopkeeper Admin Panel</span><h2>Live Data — 6 Modules</h2><p>Customer jo bhi scan, form ya video submit karega seedha yahan dikhega.</p></div></div>
+      <div class="g4" style="margin-bottom:22px;">
+        <div class="card stat"><strong id="stQr">0</strong><span>QR Scans (InstaIDs)</span></div>
+        <div class="card stat"><strong id="stCoupons">0</strong><span>Saved Coupons</span></div>
+        <div class="card stat"><strong id="stReels">0</strong><span>Video Tag Submissions</span></div>
+        <div class="card stat"><strong id="stBday">0</strong><span>Birthdays Today</span></div>
+      </div>
+      <div class="feature-grid">
+        <button class="f-card" onclick="window.SS.openAdmin('qr')"><div class="f-banner fb-2"><span class="f-num">AUTO SYNC</span><span class="big-emoji">📱</span></div><div class="f-body"><h3>QR Scan Leads (@InstaID)</h3><p>Har QR scan ka Name, Mobile & @InstaID list + 1-click WhatsApp.</p><span class="f-cta">View Leads →</span></div></button>
+        <button class="f-card" onclick="window.SS.openAdmin('coupons')"><div class="f-banner fb-1"><span class="f-num">7 DAYS</span><span class="big-emoji">🎁</span></div><div class="f-body"><h3>Scratch & Spin Coupons</h3><p>Sabhi customers ke saved gift codes verify karo.</p><span class="f-cta">Verify Codes →</span></div></button>
+        <button class="f-card" onclick="window.SS.openAdmin('refs')"><div class="f-banner fb-3"><span class="f-num">TRACKER</span><span class="big-emoji">🤝</span></div><div class="f-body"><h3>Referral Chain Tracker</h3><p>Kisne kitne dost bheje — reward status track karo.</p><span class="f-cta">Open Tracker →</span></div></button>
+        <button class="f-card" onclick="window.SS.openAdmin('bday')"><div class="f-banner fb-4"><span class="f-num">₹500 GIFT</span><span class="big-emoji">🎂</span></div><div class="f-body"><h3>Birthdays & Festival Blast</h3><p>Aaj ke birthdays auto-detect + 1-click WhatsApp gift msg.</p><span class="f-cta">Send Vouchers →</span></div></button>
+        <button class="f-card" onclick="window.SS.openAdmin('videos')"><div class="f-banner fb-5"><span class="f-num">COLAB</span><span class="big-emoji">📸</span></div><div class="f-body"><h3>Unboxing Reels & Caption</h3><p>1-click Caption Copy + Repost Bonus WhatsApp button.</p><span class="f-cta">Manage Reels →</span></div></button>
+        <button class="f-card" onclick="window.SS.openAdmin('lucky')"><div class="f-banner fb-6"><span class="f-num">GIVEAWAY</span><span class="big-emoji">🏆</span></div><div class="f-body"><h3>Lucky Draw Winner Picker</h3><p>Live video screen-record karke winner select karo!</p><span class="f-cta">Pick Winner →</span></div></button>
+      </div>
+    </div>
+    <section data-a-panel="qr" class="panel hidden"><div class="panel-head"><button class="back-btn" onclick="window.SS.openAdmin('home')">← Admin</button><h2>📱 QR Scan Leads (@InstaID + Number)</h2></div><div class="card table-wrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>@InstaID</th><th>Date</th><th>Chat</th></tr></thead><tbody id="tbQrLeads"></tbody></table></div></section>
+    <section data-a-panel="coupons" class="panel hidden"><div class="panel-head"><button class="back-btn" onclick="window.SS.openAdmin('home')">← Admin</button><h2>🎁 Scratch & Spin Coupons</h2></div><div class="card table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Phone</th><th>Prize</th><th>Expiry</th><th>Status</th></tr></thead><tbody id="tbCoupons"></tbody></table></div></section>
+    <section data-a-panel="refs" class="panel hidden"><div class="panel-head"><button class="back-btn" onclick="window.SS.openAdmin('home')">← Admin</button><h2>🤝 Referral Tracker</h2></div><div class="card table-wrap"><table><thead><tr><th>Referrer</th><th>Code</th><th>Friend</th><th>Status</th></tr></thead><tbody id="tbReferrals"></tbody></table></div></section>
+    <section data-a-panel="bday" class="panel hidden"><div class="panel-head"><button class="back-btn" onclick="window.SS.openAdmin('home')">← Admin</button><h2>🎂 Today's Birthdays & Festival Blast</h2><button class="btn btn-wa btn-sm" onclick="window.SS.sendFestivalBlast()">Send Festival Offer</button></div><div id="adminBdayCards"></div></section>
+    <section data-a-panel="videos" class="panel hidden"><div class="panel-head"><button class="back-btn" onclick="window.SS.openAdmin('home')">← Admin</button><h2>📸 Happy Buyer Video & Insta Hub</h2></div><div class="card table-wrap"><table><thead><tr><th>Buyer</th><th>@InstaID</th><th>Perm</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tbVideos"></tbody></table></div></section>
+    <section data-a-panel="lucky" class="panel hidden"><div class="panel-head"><button class="back-btn" onclick="window.SS.openAdmin('home')">← Admin</button><h2>🏆 Lucky Draw Winner</h2><button class="btn btn-primary btn-sm" onclick="window.SS.pickWinner()">🎲 Pick Lucky Winner</button></div><div id="winnerAdmin"></div><div class="card table-wrap"><table><thead><tr><th>Rank</th><th>Name</th><th>@InstaID</th><th>Reason</th><th>Pts</th><th>Status</th></tr></thead><tbody id="tbLuckyAdmin"></tbody></table></div></section>
+  </main>
+
+  <div class="theme-bar">
+    <a href="http://localhost:3001/customer">1. Obsidian</a>
+    <b>2. Aurora</b>
+    <a href="http://localhost:3003/customer">3. Emerald</a>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
