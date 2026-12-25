@@ -42,7 +42,10 @@
       { Code: "SS-9K42P", Name: "Rahul Deshmukh", Phone: "9876501111", Prize: "Free 11D Glass", ExpiresAt: isoDate(addDays(new Date(), 7)), Status: "Active" }
     ],
     referrals: [
-      { ID: "REF-101", OwnerName: "Rahul Deshmukh", Code: "RAHU111", FriendName: "Rohan Joshi", FriendPhone: "9876509988", Date: isoDate(new Date()), Status: "Redeemed" }
+      { ID: "REF-101", OwnerName: "Rahul Deshmukh", OwnerPhone: "9876501111", Code: "RAHU111", FriendName: "Rohan Joshi", FriendPhone: "9876509988", Date: isoDate(new Date()), Status: "Redeemed", PointsGiven: true }
+    ],
+    refOwners: [
+      { Code: "RAHU111", Name: "Rahul Deshmukh", Phone: "9876501111" }
     ],
     birthdays: [
       { ID: "BD-101", Name: "Rahul Deshmukh", Phone: "9876501111", DOB: isoDate(new Date()), InstaID: "@rahul_d07" },
@@ -626,16 +629,27 @@
       </tr>`;
     }).join(""));
 
-    // 3. Referrals table (Both)
-    const refRows = state.referrals.map(r => `
-      <tr>
+    // 3. Referrals table (Admin shows Approve button; Customer shows clean status!)
+    fill("tbReferrals", state.referrals.map(r => {
+      const done = r.Status === "Redeemed";
+      return `<tr>
         <td><b>${esc(r.OwnerName)}</b></td>
         <td><span class="badge b-info">${esc(r.Code)}</span></td>
         <td>${esc(r.FriendName)} (${esc(r.FriendPhone)})</td>
-        <td><span class="badge b-ok">${esc(r.Status)}</span></td>
-      </tr>`).join("");
-    fill("tbReferrals", refRows);
-    fill("tbReferralsCust", refRows);
+        <td>
+          ${done
+            ? '<span class="badge b-ok">✓ Redeemed</span>'
+            : `<div style="display:flex;gap:6px;align-items:center;"><span class="badge b-hot">Pending</span><button class="btn btn-primary btn-sm" onclick="window.SS.approveReferral('${esc(r.ID)}')">Approve (+2 Pts)</button></div>`}
+        </td>
+      </tr>`;
+    }).join(""));
+    fill("tbReferralsCust", state.referrals.map(r => `
+      <tr>
+        <td><b>${esc(r.OwnerName)}</b></td>
+        <td><span class="badge b-info">${esc(r.Code)}</span></td>
+        <td>${esc(r.FriendName)}</td>
+        <td><span class="badge ${r.Status === 'Redeemed' ? 'b-ok' : 'b-hot'}">${esc(r.Status)}</span></td>
+      </tr>`).join(""));
 
     // 4. Today's Birthdays (Admin)
     const bdBox = document.getElementById("adminBdayCards");
@@ -1142,15 +1156,21 @@
       fireConfetti(); toast("Saved straight to Admin Panel!"); e.target.reset();
     });
 
-    // 3A. Generate My Referral Code
+    // 3A. Generate & Register My Referral Code
     onSub("myRefForm", e => {
+      const name = val("mrName");
       const phone = cleanPhone(val("mrPhone"));
       if (phone.length !== 10) return toast("10-digit WhatsApp number daalo!");
-      const code = makeRef(val("mrName"), phone);
+      const code = makeRef(name, phone);
+      if (!Array.isArray(state.refOwners)) state.refOwners = [];
+      if (!state.refOwners.find(x => x.Code === code)) {
+        state.refOwners.push({ Code: code, Name: name, Phone: phone });
+        saveState();
+      }
       const msg = `Visit *SS Mobile Shop (Pardi, Nagpur)* and share my referral code *${code}* at the counter — we both unlock *${state.config.REFERRAL_REWARD}*! 🎁`;
       document.getElementById("myRefOut").innerHTML =
         `<div class="voucher"><div style="font-size:11px;font-weight:800;letter-spacing:0.8px;">YOUR PERSONAL REFERRAL CODE</div><div class="big">${code}</div>
-         <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Share with friends — both earn <b>${state.config.REFERRAL_REWARD}</b> &amp; +2 Lucky Points!</div>
+         <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Share with friends — points add only after Admin verifies friend's shop visit!</div>
          <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;">
            <button type="button" class="btn btn-ghost btn-sm" onclick="window.SS.copy('${code}')">📋 Copy Code</button>
            <a class="btn btn-wa btn-sm" href="${wa("", msg)}" target="_blank">Share on WhatsApp</a>
@@ -1158,20 +1178,32 @@
       toast("Code Ready: " + code);
     });
 
-    // 3B. Friend Claim Referral
+    // 3B. Friend Claim Referral (Anti-Fraud: blocks self, fake, duplicate & waits for Admin approval!)
     onSub("claimRefForm", async e => {
       const code = val("crCode").toUpperCase();
       const fn = val("crFriendName"), fp = cleanPhone(val("crFriendPhone"));
-      if (fp.length !== 10) return toast("Dost ka 10-digit number daalo!");
-      const allKnown = [...state.qrLeads, ...state.birthdays, ...state.coupons, ...state.videos];
-      const owner = allKnown.find(x => makeRef(x.Name, x.Phone) === code);
-      const ownerName = owner ? owner.Name : "VIP Member";
-      state.referrals.unshift({ ID: "REF-" + rand4(), OwnerName: ownerName, Code: code, FriendName: fn, FriendPhone: fp, Date: isoDate(new Date()), Status: "Pending" });
-      if (owner) state.lucky.unshift({ ID: "LD-" + rand4(), Name: owner.Name, Phone: owner.Phone, InstaID: owner.InstaID || "", Reason: "Friend Referral", Points: 2, Winner: "No" });
+      if (fp.length !== 10) return toast("Friend ka 10-digit mobile number daalo!");
+
+      const owners = Array.isArray(state.refOwners) ? state.refOwners : [];
+      const allKnown = [...owners, ...state.qrLeads, ...state.birthdays, ...state.coupons, ...state.videos];
+      const owner = allKnown.find(x => (x.Code || makeRef(x.Name, x.Phone)).toUpperCase() === code);
+      if (!owner) return toast("❌ Invalid Referral Code! Pehle Step 1 se sahi code banao.");
+      if (cleanPhone(owner.Phone) === fp) return toast("❌ Apna khud ka code khud use nahi kar sakte!");
+      if (state.referrals.find(r => cleanPhone(r.FriendPhone) === fp)) {
+        return toast("❌ Ye friend number pehle hi referral claim kar chuka hai!");
+      }
+
+      const ownerName = owner.Name;
+      state.referrals.unshift({
+        ID: "REF-" + rand4(), OwnerName: ownerName, OwnerPhone: cleanPhone(owner.Phone),
+        Code: code, FriendName: fn, FriendPhone: fp, Date: isoDate(new Date()),
+        Status: "Pending Approval", PointsGiven: false
+      });
       saveState(); renderAll();
       callGAS("applyReferral", { ownerName, referralCode: code, friendName: fn, friendPhone: fp }).catch(() => {});
-      document.getElementById("claimRefOut").innerHTML = `<div class="output">🎁 Done! Dono ko milega: <b>${state.config.REFERRAL_REWARD}</b></div>`;
-      fireConfetti(); toast("Referral Locked!"); e.target.reset();
+      document.getElementById("claimRefOut").innerHTML =
+        `<div class="output">⏳ Request sent to Admin! Friend ke dukaan visit pe Admin verify karte hi dono ko <b>${state.config.REFERRAL_REWARD}</b> &amp; <b>+2 Lucky Points</b> milenge.</div>`;
+      toast("⏳ Sent for Admin Verification!"); e.target.reset();
     });
 
     // 4. Birthday Save (and GAS saveBirthday!)
@@ -1243,6 +1275,21 @@
       saveState();
       renderAll();
       toast("✅ Top 3 Champions saved & LIVE on Customer Panel!");
+    },
+    approveReferral(id) {
+      const r = state.referrals.find(x => x.ID === id);
+      if (!r || r.Status === "Redeemed") return;
+      r.Status = "Redeemed";
+      if (!r.PointsGiven) {
+        r.PointsGiven = true;
+        state.lucky.unshift({
+          ID: "LD-" + rand4(), Name: r.OwnerName, Phone: r.OwnerPhone || "",
+          InstaID: "", Reason: "Verified Referral (" + r.FriendName + ")", Points: 2, Winner: "No"
+        });
+      }
+      saveState(); renderAll();
+      fireConfetti();
+      toast("✅ Referral approved! +2 Points added to " + r.OwnerName);
     },
     clearWinner() {
       state.monthlyWinner = null;
