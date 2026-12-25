@@ -1082,9 +1082,7 @@
 
   function openWebsiteQrModal() {
     closeDrawer();
-    const liveUrl = window.location.href.startsWith("http")
-      ? window.location.href.split("?")[0]
-      : "https://sallu-12.github.io/ssmobile_demo/";
+    const liveUrl = "https://sallu-12.github.io/ssmobile_demo/";
     const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(liveUrl)}`;
     let bd = document.getElementById("webQrBackdrop");
     if (!bd) {
