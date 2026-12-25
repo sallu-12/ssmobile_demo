@@ -31,8 +31,8 @@
       PHONE: "919876543210",
       INSTAGRAM_HANDLE: "ssmobile_official",
       INSTAGRAM_URL: "https://www.instagram.com/ssmobile_official/",
-      REFERRAL_REWARD: "₹50 Off / Free Screen Cleaning",
-      REPOST_BONUS: "Free Screen Cleaning + ₹40 Cover Off"
+      REFERRAL_REWARD: "Special In-Store Gift",
+      REPOST_BONUS: "Special Surprise Gift"
     },
     qrLeads: [
       { ID: "QR-101", CreatedAt: isoDate(new Date()), Name: "Rahul Deshmukh", Phone: "9876501111", InstaID: "@rahul_d07", Bought: "Mobile • iPhone 15", Source: "Counter QR" },
@@ -65,7 +65,7 @@
     manualTop3: null
   };
 
-  const STORE_KEY = "ss_mobile_6feat_v4";
+  const STORE_KEY = "ss_mobile_6feat_v5";
   const isGAS = typeof google !== "undefined" && google.script && google.script.run;
   let state = loadState();
   let currentPrize = PRIZES[0].label;
@@ -1202,7 +1202,7 @@
       saveState(); renderAll();
       callGAS("applyReferral", { ownerName, referralCode: code, friendName: fn, friendPhone: fp }).catch(() => {});
       document.getElementById("claimRefOut").innerHTML =
-        `<div class="output">⏳ Request sent to Admin! Friend ke dukaan visit pe Admin verify karte hi dono ko <b>${state.config.REFERRAL_REWARD}</b> &amp; <b>+2 Lucky Points</b> milenge.</div>`;
+        `<div class="output">⏳ Referral submitted for verification! Once confirmed in-store, both of you unlock a <b>Special In-Store Gift</b> &amp; <b>+2 Lucky Points</b>.</div>`;
       toast("⏳ Sent for Admin Verification!"); e.target.reset();
     });
 

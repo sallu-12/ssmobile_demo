@@ -18,8 +18,8 @@ const APP_CONFIG = {
   INSTAGRAM_HANDLE: "ssmobile_official",
   INSTAGRAM_URL: "https://www.instagram.com/ssmobile_official/",
   DRIVE_FOLDER_NAME: "SS_Mobile_Shop_Uploads",
-  REFERRAL_REWARD: "₹50 Off / Free Screen Cleaning",
-  REPOST_BONUS: "Free Screen Cleaning + ₹40 Cover Off"
+  REFERRAL_REWARD: "Special In-Store Gift",
+  REPOST_BONUS: "Special Surprise Gift"
 };
 
 const SHEETS = {
