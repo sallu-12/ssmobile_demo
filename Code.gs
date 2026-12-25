@@ -12,7 +12,8 @@
  */
 
 const APP_CONFIG = {
-  SHOP_NAME: "SS Mobile Shop",
+  SHOP_NAME: "SS Mobile Shop — Pardi",
+  CITY: "Pardi, Nagpur (CTS No. 970, Plot No. 1767/A/6)",
   PHONE: "919876543210",
   INSTAGRAM_HANDLE: "ssmobile_official",
   INSTAGRAM_URL: "https://www.instagram.com/ssmobile_official/",

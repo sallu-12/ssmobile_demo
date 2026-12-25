@@ -26,7 +26,8 @@
 
   const DEFAULT_STATE = {
     config: {
-      SHOP_NAME: "SS Mobile Shop",
+      SHOP_NAME: "SS Mobile Shop — Pardi",
+      CITY: "Pardi, Nagpur",
       PHONE: "919876543210",
       INSTAGRAM_HANDLE: "ssmobile_official",
       INSTAGRAM_URL: "https://www.instagram.com/ssmobile_official/",
@@ -219,7 +220,11 @@
       <button type="button" class="drawer-item ${currentSection === it.id ? 'active' : ''}" data-drawer-go="${it.id}">
         <span class="di-ico">${it.ico}</span>
         <span>${it.label}</span>
-      </button>`).join("");
+      </button>`).join("") + `
+      <a href="${esc(state.config.INSTAGRAM_URL)}" target="_blank" rel="noopener" class="drawer-item" style="text-decoration:none;border-top:1px solid var(--border);margin-top:6px;padding-top:14px;">
+        <span class="di-ico">📸</span>
+        <span>Follow @${esc(state.config.INSTAGRAM_HANDLE)} ↗</span>
+      </a>`;
 
     list.querySelectorAll("[data-drawer-go]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -411,7 +416,7 @@
           <strong>Top 3 Buyers</strong>
           <span class="top5-rating">★ 4.8</span>
         </div>
-        <small>Champions • @${esc(state.config.INSTAGRAM_HANDLE)}</small>
+        <small>Pardi, Nagpur • <a href="${esc(state.config.INSTAGRAM_URL)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--accent);text-decoration:none;font-weight:800;">@${esc(state.config.INSTAGRAM_HANDLE)} ↗</a></small>
       </div>
       <span class="top5-arrow" aria-hidden="true">›</span>`;
   }
