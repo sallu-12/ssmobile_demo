@@ -31,8 +31,8 @@
       PHONE: "919876543210",
       INSTAGRAM_HANDLE: "ssmobile_official",
       INSTAGRAM_URL: "https://www.instagram.com/ssmobile_official/",
-      REFERRAL_REWARD: "₹300 Off / Free 11D Glass",
-      REPOST_BONUS: "Free 11D Tempered Glass + ₹200 Cover Voucher"
+      REFERRAL_REWARD: "₹50 Off / Free Screen Cleaning",
+      REPOST_BONUS: "Free Screen Cleaning + ₹40 Cover Off"
     },
     qrLeads: [
       { ID: "QR-101", CreatedAt: isoDate(new Date()), Name: "Rahul Deshmukh", Phone: "9876501111", InstaID: "@rahul_d07", Bought: "Mobile • iPhone 15", Source: "Counter QR" },
@@ -1147,10 +1147,11 @@
       const phone = cleanPhone(val("mrPhone"));
       if (phone.length !== 10) return toast("10-digit WhatsApp number daalo!");
       const code = makeRef(val("mrName"), phone);
-      const msg = `Bhai SS Mobile Shop se phone/cover lo aur mera referral code *${code}* dikhao — dono ko *${state.config.REFERRAL_REWARD}* milega! 🔥`;
+      const msg = `Visit *SS Mobile Shop (Pardi, Nagpur)* and share my referral code *${code}* at the counter — we both unlock *${state.config.REFERRAL_REWARD}*! 🎁`;
       document.getElementById("myRefOut").innerHTML =
-        `<div class="voucher"><div style="font-size:12px;font-weight:800;">AAPKA REFERRAL CODE</div><div class="big">${code}</div>
-         <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+        `<div class="voucher"><div style="font-size:11px;font-weight:800;letter-spacing:0.8px;">YOUR PERSONAL REFERRAL CODE</div><div class="big">${code}</div>
+         <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Share with friends — both earn <b>${state.config.REFERRAL_REWARD}</b> &amp; +2 Lucky Points!</div>
+         <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;">
            <button type="button" class="btn btn-ghost btn-sm" onclick="window.SS.copy('${code}')">📋 Copy Code</button>
            <a class="btn btn-wa btn-sm" href="${wa("", msg)}" target="_blank">Share on WhatsApp</a>
          </div></div>`;

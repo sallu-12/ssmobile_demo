@@ -73,7 +73,7 @@
       <div class="feature-grid">
         <button class="f-card" onclick="window.SS.openCust('scratch')"><div class="f-banner fb-1"><span class="f-num">FEATURE 1</span><span style="font-weight:900;font-size:14px;">7-Day Coupon</span><span class="big-emoji">🎡</span></div><div class="f-body"><h3>3D Spin-to-Win Wheel</h3><p>Wheel ghumao — up to ₹50 Cash Off, Cover/Glass discount &amp; free gifts!</p><span class="f-cta">Spin &amp; Win →</span></div></button>
         <button class="f-card" onclick="window.SS.openCust('qr')"><div class="f-banner fb-2"><span class="f-num">FEATURE 2</span><span style="font-weight:900;font-size:14px;">Auto Admin Save</span><span class="big-emoji">📱</span></div><div class="f-body"><h3>Counter QR — Insta ID + Number</h3><p>QR scan karke Name, Mobile & @InstaID dalo — seedha Admin Panel mein save!</p><span class="f-cta">Open QR Form →</span></div></button>
-        <button class="f-card" onclick="window.SS.openCust('refer')"><div class="f-banner fb-3"><span class="f-num">FEATURE 3</span><span style="font-weight:900;font-size:14px;">₹300 Bonus</span><span class="big-emoji">🤝</span></div><div class="f-body"><h3>Refer-a-Friend Chain</h3><p>Apna unique code dost ko bhejo — dono ko free glass ya ₹300 discount.</p><span class="f-cta">Get My Code →</span></div></button>
+        <button class="f-card" onclick="window.SS.openCust('refer')"><div class="f-banner fb-3"><span class="f-num">FEATURE 3</span><span style="font-weight:900;font-size:14px;">Refer &amp; Earn</span><span class="big-emoji">🤝</span></div><div class="f-body"><h3>Refer-a-Friend Program</h3><p>Invite friends using your personal code — both earn store rewards &amp; Lucky Points.</p><span class="f-cta">Get My Code →</span></div></button>
         <button class="f-card" onclick="window.SS.openCust('bday')"><div class="f-banner fb-4"><span class="f-num">FEATURE 4</span><span style="font-weight:900;font-size:14px;">Special Gift</span><span class="big-emoji">🎂</span></div><div class="f-body"><h3>Birthday &amp; Festival Rewards</h3><p>Apna birthday save karo — special festival &amp; birthday gift sidha WhatsApp pe!</p><span class="f-cta">Claim Gift →</span></div></button>
         <button class="f-card" onclick="window.SS.openCust('video')"><div class="f-banner fb-5"><span class="f-num">FEATURE 5</span><span style="font-weight:900;font-size:14px;">Reel Tag Bonus</span><span class="big-emoji">📸</span></div><div class="f-body"><h3>Happy Buyer Video & Insta Hub</h3><p>Exact @InstaID + photo upload karo, ready caption copy & repost bonus pao.</p><span class="f-cta">Submit @InstaID →</span></div></button>
         <button class="f-card" onclick="window.SS.openCust('lucky')"><div class="f-banner fb-6"><span class="f-num">FEATURE 6</span><span style="font-weight:900;font-size:14px;">1 Winner/Mo</span><span class="big-emoji">🏆</span></div><div class="f-body"><h3>Monthly "Tag &amp; Win" Lucky Draw</h3><p>Har mahine sirf <b>#1 Top Scorer</b> jeetega (1 winner / month)!</p><span class="f-cta">See Leaderboard →</span></div></button>
@@ -109,24 +109,26 @@
     </section>
 
     <section data-c-panel="refer" class="panel hidden">
-      <div class="panel-head"><button class="back-btn" onclick="window.SS.openCust('home')">← Back</button><h2>🤝 Refer-a-Friend Chain</h2></div>
+      <div class="panel-head"><button class="back-btn" onclick="window.SS.openCust('home')">← Back</button><h2>🤝 Refer-a-Friend Program</h2></div>
       <div class="g2" style="margin-bottom:20px;">
         <div class="card">
-          <h3>1. Apna Referral Code Banao</h3>
-          <form id="myRefForm" style="margin-top:12px;">
-            <div class="field"><label>Aapka Naam *</label><input id="mrName" required placeholder="e.g. Rahul"></div>
-            <div class="field"><label>WhatsApp Number *</label><input id="mrPhone" required placeholder="10-digit"></div>
-            <button class="btn btn-primary" style="width:100%;">Generate My Code</button>
+          <h3>Step 1 — Generate Your Code</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Create your personal referral code and share it with friends on WhatsApp.</p>
+          <form id="myRefForm">
+            <div class="field"><label>Your Name *</label><input id="mrName" required placeholder="e.g. Rahul"></div>
+            <div class="field"><label>WhatsApp Number *</label><input id="mrPhone" required placeholder="10-digit number"></div>
+            <button class="btn btn-primary" style="width:100%;">Generate My Referral Code</button>
           </form>
           <div id="myRefOut" style="margin-top:14px;"></div>
         </div>
         <div class="card">
-          <h3>2. Dost Ka Code Claim Karo</h3>
-          <form id="claimRefForm" style="margin-top:12px;">
+          <h3>Step 2 — Redeem a Friend's Code</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Enter your friend's code to unlock both rewards &amp; <b>+2 Lucky Points</b>.</p>
+          <form id="claimRefForm">
             <div class="field"><label>Referral Code *</label><input id="crCode" required placeholder="e.g. RAHU111"></div>
-            <div class="field"><label>Dost Ka Naam *</label><input id="crFriendName" required placeholder="Friend name"></div>
-            <div class="field"><label>Dost Ka Number *</label><input id="crFriendPhone" required placeholder="10-digit"></div>
-            <button class="btn btn-primary" style="width:100%;">Claim ₹300 / Free Glass</button>
+            <div class="field"><label>Friend's Name *</label><input id="crFriendName" required placeholder="Friend's full name"></div>
+            <div class="field"><label>Friend's Mobile *</label><input id="crFriendPhone" required placeholder="10-digit number"></div>
+            <button class="btn btn-primary" style="width:100%;">Redeem Referral Reward</button>
           </form>
           <div id="claimRefOut" style="margin-top:14px;"></div>
         </div>
