@@ -657,7 +657,7 @@
       bdBox.innerHTML = todayBdays.length ? todayBdays.map(b => {
         const code = "BDAY-" + b.Name.slice(0, 3).toUpperCase() + "GIFT";
         const msg = `Happy Birthday ${b.Name} ji! 🎂 SS Mobile Shop ki taraf se aapko ek Special Birthday Gift (Code: ${code}) — agle 10 din mein dukaan pe aake claim karein!`;
-        return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;padding:16px;">
+        return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px;padding:16px;">
           <div><strong>🎉 ${esc(b.Name)}</strong><div style="font-size:12.5px;color:var(--muted);">${esc(b.Phone)} • Code: <b>${code}</b></div></div>
           <a class="btn btn-wa btn-sm" href="${wa(b.Phone, msg)}" target="_blank">Send Gift Msg</a>
         </div>`;
@@ -738,7 +738,7 @@
           ${[0, 1, 2].map(i => {
             const cur = top3All[i] || { Name: "", InstaID: "", Points: 3 - i };
             const medals = ["🥇 #1 Gold", "🥈 #2 Silver", "🥉 #3 Bronze"];
-            return `<div class="fgrid" style="grid-template-columns:1.3fr 1.2fr 0.6fr;gap:8px;margin-bottom:8px;">
+            return `<div class="top3-edit-row">
               <div class="field" style="margin:0;"><label>${medals[i]}</label><input id="t3n${i}" value="${esc(cur.Name)}" placeholder="Name" required></div>
               <div class="field" style="margin:0;"><label>@InstaID</label><input id="t3i${i}" value="${esc(cur.InstaID || '')}" placeholder="@handle"></div>
               <div class="field" style="margin:0;"><label>Pts</label><input id="t3p${i}" type="number" min="0" value="${Number(cur.Points || 0)}"></div>
