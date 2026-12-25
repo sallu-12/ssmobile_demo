@@ -10,8 +10,8 @@
 
 (function () {
   // FINAL PRODUCTION CONFIG
-  const TRIAL_MODE = true;           // Testing ON: pick winner & scratch freely! (set false when live)
-  const SCRATCH_DEMO_RESET = true;   // Reset scratch card on refresh
+  const TRIAL_MODE = true;           // Allows Admin to pick winner anytime while testing
+  const SCRATCH_DEMO_RESET = false;  // Keep Hero card Winner Locked on refresh until Admin picks!
   const ADMIN_PASS = "1234";         // Admin Panel password
   const ADMIN_AUTH_KEY = "ss_admin_unlocked_v1";
 
@@ -77,13 +77,8 @@
       const r = localStorage.getItem(STORE_KEY);
       if (r) {
         const parsed = JSON.parse(r);
-        if (SCRATCH_DEMO_RESET && parsed.monthlyWinner) {
-          // Keep winner + 4-digit accessCode saved in localStorage; reset scratch lock on refresh for easy testing!
-          parsed.monthlyWinner.scratched = false;
-          parsed.monthlyWinner.scratchApproved = false;
-          parsed.monthlyWinner.winnerPrize = "";
-          parsed.monthlyWinner.winnerCode = "";
-        }
+        // On refresh, always show Hero card as "🔒 Winner Locked" until Admin picks again!
+        parsed.monthlyWinner = null;
         return parsed;
       }
     } catch (e) {}
