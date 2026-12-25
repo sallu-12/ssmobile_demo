@@ -715,10 +715,12 @@
   }
 
   const MEGA_PRIZES = [
-    "Free Wireless Earbuds",
-    "Free Smartwatch",
-    "₹1,500 Store Voucher",
-    "Free Neckband + 11D Glass"
+    "Free Screen Glass",
+    "Free Charging Cable",
+    "Free Back Cover",
+    "₹50 Cash Off",
+    "₹40 Accessory Off",
+    "₹30 Cash Off"
   ];
 
   let winnerVerifiedPhone = "";
